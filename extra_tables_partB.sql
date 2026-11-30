@@ -1,7 +1,6 @@
 -- ============================================================
 -- extra_tables_partB.sql
 -- HPDM172 Group 2 - extra tables needed for the Part B queries
--- Xuening Chang (CX branch)
 --
 -- Some of the Part B queries need information our database
 -- doesn't have yet, so this file adds it:
