@@ -1,6 +1,6 @@
 # Query results
 
-HPDM172 Group 2 - Xuening Chang (CX branch)
+HPDM172 Group 2
 
 These are the results of every query in `query.sql`, run on MySQL 8.0 on the module Ubuntu VM.
 The database was built in this order: `Coursework.sql` (patientsanddoctors branch), `medications.sql`, `prescriptions_table.sql`, `extra_tables_partB.sql`, then `query.sql`.
