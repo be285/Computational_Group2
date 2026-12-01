@@ -913,13 +913,11 @@ Procedure `lab_results_patients_over_60`:
 ```sql
 SELECT p.patient_id, p.patient_firstname, p.patient_surname,
        TIMESTAMPDIFF(YEAR, p.date_of_birth, CURDATE()) AS age,
-       t.test_name, lr.test_date, lr.result_value, t.unit, lr.result_flag
-FROM lab_results lr
-JOIN patients p       ON p.patient_id = lr.patient_id
-JOIN lab_test_types t ON t.test_type_id = lr.test_type_id
+       lr.lab_test, lr.results
+FROM LabResults lr
+JOIN patients p ON p.patient_id = lr.patient_id
 WHERE TIMESTAMPDIFF(YEAR, p.date_of_birth, CURDATE()) > 60
-ORDER BY age DESC, p.patient_id, lr.test_date;
-```
+ORDER BY age DESC, p.patient_id;```
 
 Run with:
 
@@ -1264,16 +1262,15 @@ Procedure `lab_results_hospitals_accredited_2013_2020`:
 
 ```sql
 SELECT h.Name AS hospital, h.AccreditationYear,
-       lr.lab_result_id,
-       CONCAT(p.patient_firstname, ' ', p.patient_surname) AS patient,
-       t.test_name, lr.test_date, lr.result_value, t.unit, lr.result_flag
-FROM lab_results lr
-JOIN doctors d        ON d.doctor_id = lr.doctor_id
-JOIN Hospitals h      ON h.Name = d.hospital_name
-JOIN patients p       ON p.patient_id = lr.patient_id
-JOIN lab_test_types t ON t.test_type_id = lr.test_type_id
+        lr.lab_result_id,
+        CONCAT(p.patient_firstname, ' ', p.patient_surname) AS patient,
+        lr.lab_test, lr.results
+FROM LabResults lr
+JOIN doctors d   ON d.doctor_id = lr.doctor_id
+JOIN Hospitals h ON h.Name = d.hospital_name
+JOIN patients p  ON p.patient_id = lr.patient_id
 WHERE h.AccreditationYear BETWEEN 2013 AND 2020
-ORDER BY h.Name, lr.test_date;
+ORDER BY h.Name, lr.lab_test, lr.results;
 ```
 
 Run with:
