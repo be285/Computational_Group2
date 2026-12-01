@@ -44,12 +44,7 @@ Emergency Service facilities.
 • A list of patients registered with doctors who are based at hospital with <400 beds.
  
 
-
-
-
-## SQL queries
-
-The SQL queries from the brief are in these files:
+This branch has the SQL queries from the brief:
 
 - `query.sql` - the 4 Part A queries and the 15 Part B queries
 - `extra_tables_partB.sql` - extra columns and tables that some of the Part B queries need
