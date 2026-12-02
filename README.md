@@ -5,8 +5,8 @@ Project Commenced: 16.11.2026
 Last Updated: 9.12.2026
 Group 2
 
-Coursework.sql is a database containing tables 'Hospitals', 'Doctors', 'Patient', 'Medications', 'Prescriptions', 'Disease', 'Appointments' and 'Lab_Results'.
-Fields and connections between these tables are illustrated as figure 'Entity_Relationship_diagram.pptx'.
+Main_Database.sql is a database containing tables 'Hospitals.sql', 'doctors.sql', 'patients.sql', 'Medications', 'Prescriptions.sql', 'Diseases.sql', 'Appointments.sql' and 'Lab_Results.sql'.
+Fields and connections between these tables are illustrated as two figures 'entity_relationship_diagram.pdf'.
 
 Use files via SQL commands 'SELECT' and 'DESCRIBE'.
 
@@ -44,8 +44,6 @@ Emergency Service facilities.
 • A list of patients registered with doctors who are based at hospital with <400 beds.
  
 
-This branch has the SQL queries from the brief:
-
 - `query.sql` - the 4 Part A queries and the 15 Part B queries
 - `extra_tables_partB.sql` - extra columns and tables that some of the Part B queries need
 - `query_results.md` - **the results of every query** (Part A and Part B), with the SQL and the full output table for each one
@@ -64,8 +62,6 @@ diseases, doctor specialisms and lab results. So `extra_tables_partB.sql` adds:
 | `doctor_specialisms` | doctors who specialise in a disease |
 | `lab_test_types`, `lab_results` | lab results for patients over 60, lab results by hospital |
 
-Appointments are not created here - the queries use the `appointments` table
-in `Coursework.sql`.
 All the data in `extra_tables_partB.sql` is made-up test data.
 
 ### How to run
@@ -92,8 +88,8 @@ To look up a different hospital / patient / doctor, change the value in the `WHE
 | Task from the brief | How it works | Example value |
 |---|---|---|
 | All doctors based at a particular hospital | `doctors` filtered by `hospital_name` | `'Ashford Children Hospital'` |
-| All prescriptions for a particular patient, ordered by prescription date | `Prescriptions` filtered by `PatientID`, `ORDER BY PrescriptionDate DESC` | patient `493` |
-| All prescriptions a particular doctor has prescribed | `Prescriptions` filtered by `DoctorID` | doctor `91` |
+| All prescriptions for a particular patient, ordered by prescription date | `Prescriptions` filtered by `patient_id`, `ORDER BY prescription_date DESC` | patient `493` |
+| All prescriptions a particular doctor has prescribed | `Prescriptions` filtered by `doctor_id` | doctor `91` |
 | All prescriptions ordered by patient name | `Prescriptions` joined to `patients`, `ORDER BY` first name then surname | - |
 
 ```sql
@@ -105,7 +101,7 @@ SELECT * FROM Prescriptions WHERE DoctorID = 91;
 
 SELECT *
 FROM Prescriptions
-JOIN patients ON Prescriptions.PatientID = patients.patient_id
+JOIN patients ON Prescriptions.patient_id = patients.patient_id
 ORDER BY patients.patient_firstname, patients.patient_surname;
 ```
 
