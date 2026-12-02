@@ -9,7 +9,7 @@
 --   * doctor_specialisms
 --   * lab_test_types, lab_results
 -- Appointments are NOT made here - we use the appointments
--- table Sadia already added to Coursework.sql.
+-- table already in Coursework.sql.
 --
 -- Run order (needs these tables first):
 --   1. Coursework.sql            (Hospitals, doctors, patients, appointments)
