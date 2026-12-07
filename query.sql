@@ -24,7 +24,7 @@ WHERE hospital_name = 'Ashford Children Hospital';
 -- all prescriptions for a particular patient, by prescription date
 SELECT *
 FROM Prescriptions
-WHERE PatientID = 493
+WHERE patient_id = 493
 ORDER BY PrescriptionDate DESC;
 
 -- all prescriptions that a particular doctor has prescribed
@@ -36,7 +36,7 @@ WHERE DoctorID = 91;
 SELECT *
 FROM Prescriptions
 JOIN patients
-  ON Prescriptions.PatientID = patients.patient_id
+  ON Prescriptions.patient_id = patients.patient_id
 ORDER BY patients.patient_firstname, patients.patient_surname;
 
 
@@ -127,7 +127,7 @@ BEGIN
     SELECT p.patient_id, p.patient_firstname, p.patient_surname,
            GROUP_CONCAT(DISTINCT m.MedicationName ORDER BY m.MedicationName SEPARATOR ', ') AS medications
     FROM patients p
-    JOIN Prescriptions pr        ON pr.PatientID = p.patient_id
+    JOIN Prescriptions pr        ON pr.patient_id = p.patient_id
     JOIN Medications m           ON m.MedicationID = pr.MedicationID
     JOIN disease_medications dm  ON dm.medication_id = pr.MedicationID
     JOIN diseases dis            ON dis.disease_id = dm.disease_id
@@ -210,7 +210,7 @@ BEGIN
     FROM Prescriptions pr
     JOIN Medications m ON m.MedicationID = pr.MedicationID
     JOIN doctors d     ON d.doctor_id = pr.DoctorID
-    JOIN patients p    ON p.patient_id = pr.PatientID
+    JOIN patients p    ON p.patient_id = pr.patient_id
     WHERE d.hospital_name = p_hospital
     ORDER BY m.MedicationName, patient;
 END //
