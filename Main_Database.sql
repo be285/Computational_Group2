@@ -173,7 +173,7 @@ CREATE TABLE `doctors` (
   `hospital_name` varchar(255) NOT NULL,
   PRIMARY KEY (`doctor_id`),
   KEY `hospital_name` (`hospital_name`),
-  CONSTRAINT `doctors_ibfk_1` FOREIGN KEY (`hospital_name`) REFERENCES `Hospitals` (`Name`)
+  CONSTRAINT `doctors_ibfk_1` FOREIGN KEY (`hospital_name`) REFERENCES `Hospitals` (`hospital_name`)
 ) ENGINE=InnoDB AUTO_INCREMENT=101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
