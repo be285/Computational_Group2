@@ -255,3 +255,218 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2026-12-01 12:24:24
+-- ------------------------------------------------------------
+--  diseases
+-- ------------------------------------------------------------
+CREATE TABLE diseases (
+    disease_id   INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    disease_name VARCHAR(150) NOT NULL,
+    PRIMARY KEY (disease_id),
+    UNIQUE (disease_name)
+);
+
+INSERT INTO diseases (disease_id, disease_name) VALUES
+(1,  'Hypertension'),
+(2,  'Hypercholesterolaemia'),
+(3,  'Type 1 diabetes'),
+(4,  'Type 2 diabetes'),
+(5,  'Asthma'),
+(6,  'Heart failure'),
+(7,  'Atrial fibrillation'),
+(8,  'Depression'),
+(9,  'Generalised anxiety disorder'),
+(10, 'Osteoarthritis'),
+(11, 'Hypothyroidism'),
+(12, 'Allergic rhinitis'),
+(13, 'Gastro-oesophageal reflux disease'),
+(14, 'Bacterial chest infection'),
+(15, 'Benign prostatic hyperplasia');
+
+
+-- ------------------------------------------------------------
+-- 3. disease_medications - which medication is used for which
+-- disease. One drug can be used for more than one disease
+-- (e.g. Bisoprolol, Insulin), so this is a many-to-many link.
+-- medication_id is INT to match Medications.MedicationID.
+-- ------------------------------------------------------------
+CREATE TABLE disease_medications (
+    disease_id    INT UNSIGNED NOT NULL,
+    medication_id INT NOT NULL,
+    PRIMARY KEY (disease_id, medication_id),
+    FOREIGN KEY (disease_id)    REFERENCES diseases (disease_id),
+    FOREIGN KEY (medication_id) REFERENCES Medications (MedicationID)
+);
+
+-- medication IDs are the ones in medications.sql
+INSERT INTO disease_medications (disease_id, medication_id) VALUES
+(1, 15), (1, 19), (1, 20), (1, 21), (1, 10),   -- Hypertension: Amlodipine, Hydrochlorothiazide, Ramipril, Losartan, Bisoprolol
+(2, 1),  (2, 3),  (2, 12),                     -- Hypercholesterolaemia: Atorvastatin, Ezetimibe, Simvastatin
+(3, 11),                                       -- Type 1 diabetes: Insulin
+(4, 11), (4, 22),                              -- Type 2 diabetes: Insulin, Gliclazide
+(5, 6),  (5, 13), (5, 18),                     -- Asthma: Salbutamol, Prednisolone, Montelukast
+(6, 5),  (6, 7),  (6, 10),                     -- Heart failure: Furosemide, Spironolactone, Bisoprolol
+(7, 23), (7, 10),                              -- Atrial fibrillation: Warfarin, Bisoprolol
+(8, 16), (8, 24), (8, 28),                     -- Depression: Fluoxetine, Citalopram, Sertraline
+(9, 28),                                       -- Anxiety: Sertraline
+(10, 2), (10, 14), (10, 26), (10, 30),         -- Osteoarthritis: Diclofenac, Ibuprofen, Tramadol, Paracetamol
+(11, 25),                                      -- Hypothyroidism: Levothyroxine
+(12, 17), (12, 27),                            -- Allergic rhinitis: Cetirizine, Loratadine
+(13, 29),                                      -- Reflux: Lansoprazole
+(14, 4),  (14, 9),                             -- Chest infection: Doxycycline, Amoxicillin
+(15, 8);                                       -- Prostate: Tamsulosin
+
+
+-- ------------------------------------------------------------
+--  doctor_specialisms - which disease(s) each doctor
+-- specialises in (every doctor has at least one)
+-- ------------------------------------------------------------
+CREATE TABLE doctor_specialisms (
+    doctor_id  INT UNSIGNED NOT NULL,
+    disease_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (doctor_id, disease_id),
+    FOREIGN KEY (doctor_id)  REFERENCES doctors (doctor_id),
+    FOREIGN KEY (disease_id) REFERENCES diseases (disease_id)
+);
+
+-- made-up test data
+INSERT INTO doctor_specialisms (doctor_id, disease_id) VALUES
+(1, 1),
+(2, 2),
+(3, 3),
+(4, 4),
+(4, 8),
+(5, 5),
+(5, 14),
+(6, 5),
+(6, 6),
+(7, 7),
+(8, 8),
+(9, 6),
+(9, 9),
+(10, 10),
+(11, 11),
+(12, 12),
+(13, 7),
+(13, 13),
+(14, 1),
+(14, 14),
+(15, 15),
+(16, 1),
+(17, 2),
+(18, 3),
+(19, 4),
+(20, 5),
+(21, 6),
+(22, 7),
+(23, 8),
+(23, 14),
+(24, 9),
+(24, 15),
+(25, 10),
+(26, 3),
+(26, 11),
+(27, 12),
+(28, 13),
+(29, 14),
+(30, 15),
+(31, 1),
+(32, 2),
+(32, 7),
+(33, 3),
+(33, 11),
+(34, 4),
+(35, 5),
+(35, 8),
+(36, 6),
+(36, 9),
+(37, 7),
+(38, 8),
+(39, 9),
+(40, 2),
+(40, 10),
+(41, 11),
+(42, 4),
+(42, 12),
+(43, 13),
+(44, 14),
+(44, 15),
+(45, 6),
+(45, 15),
+(46, 1),
+(47, 2),
+(47, 13),
+(48, 3),
+(48, 5),
+(49, 4),
+(50, 5),
+(51, 6),
+(51, 15),
+(52, 7),
+(53, 8),
+(54, 9),
+(55, 10),
+(56, 11),
+(57, 12),
+(58, 9),
+(58, 13),
+(59, 14),
+(60, 15),
+(61, 1),
+(62, 2),
+(63, 3),
+(63, 11),
+(64, 3),
+(64, 4),
+(65, 5),
+(66, 6),
+(67, 7),
+(68, 8),
+(69, 9),
+(70, 10),
+(70, 12),
+(71, 10),
+(71, 11),
+(72, 1),
+(72, 12),
+(73, 2),
+(73, 13),
+(74, 11),
+(74, 14),
+(75, 14),
+(75, 15),
+(76, 1),
+(77, 2),
+(78, 3),
+(79, 4),
+(80, 5),
+(81, 2),
+(81, 6),
+(82, 7),
+(83, 8),
+(84, 9),
+(85, 10),
+(85, 11),
+(86, 5),
+(86, 11),
+(87, 12),
+(88, 7),
+(88, 13),
+(89, 2),
+(89, 14),
+(90, 15),
+(91, 1),
+(91, 5),
+(92, 2),
+(92, 3),
+(93, 3),
+(93, 4),
+(94, 4),
+(95, 5),
+(96, 6),
+(96, 14),
+(97, 7),
+(98, 7),
+(98, 8),
+(99, 9),
+(99, 14),
+(100, 10);
