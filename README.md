@@ -64,9 +64,9 @@ To look up a different hospital / patient / doctor, change the value in the `WHE
 ```sql
 SELECT * FROM doctors WHERE hospital_name = 'Ashford Children Hospital';
 
-SELECT * FROM Prescriptions WHERE PatientID = 493 ORDER BY PrescriptionDate DESC;
+SELECT * FROM Prescriptions WHERE patient_id = 493 ORDER BY PrescriptionDate DESC;
 
-SELECT * FROM Prescriptions WHERE DoctorID = 91;
+SELECT * FROM Prescriptions WHERE doctor_id = 91;
 
 SELECT *
 FROM Prescriptions
