@@ -45,40 +45,9 @@ Emergency Service facilities.
  
 
 - `query.sql` - the 4 Part A queries and the 15 Part B queries
-- `extra_tables_partB.sql` - extra columns and tables that some of the Part B queries need
 - `query_results.md` - **the results of every query** (Part A and Part B), with the SQL and the full output table for each one
 - `show_results.sql` - the script used to run all the queries and save the results
 
-### Why the extra tables?
-
-Some Part B queries ask for things our database didn't have yet:
-the year a hospital was accredited, whether it has an Emergency Service,
-diseases, doctor specialisms and lab results. So `extra_tables_partB.sql` adds:
-
-| Table / column | Used for |
-|---|---|
-| `Hospitals.AccreditationYear`, `Hospitals.EmergencyService` | doctors at Teaching hospitals accredited 2015-2024, lab results from hospitals accredited 2013-2020, hospitals accredited before 2015 with Emergency Service |
-| `diseases`, `disease_medications` | patients who may have a disease based on their medication |
-| `doctor_specialisms` | doctors who specialise in a disease |
-| `lab_test_types`, `lab_results` | lab results for patients over 60, lab results by hospital |
-
-All the data in `extra_tables_partB.sql` is made-up test data.
-
-### How to run
-
-Load the files in this order (in MySQL, e.g. `mysql -u <user> -p`):
-
-```sql
-source Coursework.sql              -- Hospitals, doctors, patients, appointments
-USE hospital_db;
-source medications.sql             -- Medications
-source prescriptions_table.sql     -- Prescriptions
-source extra_tables_partB.sql      -- extra tables for Part B
-source query.sql                   -- the queries
-```
-
-`extra_tables_partB.sql` adds columns with `ALTER TABLE`, so it should be run
-once on a freshly built database.
 
 ### Part A queries
 
