@@ -6,7 +6,7 @@ Last Updated: 9.12.2026
 Group 2
 
 Main_Database.sql is a database containing tables 'Hospitals.sql', 'doctors.sql', 'patients.sql', 'Medications', 'Prescriptions.sql', 'Diseases.sql', 'Appointments.sql' and 'Lab_Results.sql'.
-Fields and connections between these tables are illustrated as two figures 'Entity Relationship Diagram.pdf'.
+Fields and connections between these tables are illustrated as figure 'Entity Relationship Diagram.pdf'.
 
 Use files via SQL commands 'SELECT' and 'DESCRIBE'.
 
