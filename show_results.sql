@@ -23,20 +23,20 @@ WHERE hospital_name = 'Ashford Children Hospital';
 
 SELECT 'A2 prescriptions for a particular patient, by date' AS query_name;
 SELECT *
-FROM Prescriptions
-WHERE PatientID = 493
-ORDER BY PrescriptionDate DESC;
+FROM prescriptions
+WHERE patient_id = 493
+ORDER BY prescription_date DESC;
 
 SELECT 'A3 prescriptions by a particular doctor' AS query_name;
 SELECT *
-FROM Prescriptions
-WHERE DoctorID = 91;
+FROM prescriptions
+WHERE doctor_id = 91;
 
 SELECT 'A4 all prescriptions ordered by patient name' AS query_name;
 SELECT *
 FROM Prescriptions
 JOIN patients
-  ON Prescriptions.PatientID = patients.patient_id
+  ON Prescriptions.patient_id = patients.patient_id
 ORDER BY patients.patient_firstname, patients.patient_surname;
 
 -- ---------------- Part B ----------------
