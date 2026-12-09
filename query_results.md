@@ -112,7 +112,7 @@ ORDER BY patients.patient_firstname, patients.patient_surname;
 
 ```
 +----------------+-----------+----------+--------------+------------------+------------+-------------------+-----------------+---------------+-----------------------------------------------------+-----------+
-| prescription_id | patient_id | doctor_id | medictaion_id | prescription_date | patient_id | patient_firstname | patient_surname | date_of_birth | patient_address                                     | doctor_id |
+| prescription_id | patient_id | doctor_id | medication_id | prescription_date | patient_id | patient_firstname | patient_surname | date_of_birth | patient_address                                     | doctor_id |
 +----------------+-----------+----------+--------------+------------------+------------+-------------------+-----------------+---------------+-----------------------------------------------------+-----------+
 |            474 |        51 |       94 |            1 | 2025-12-26       |         51 | Aaron             | Turner          | 1954-10-04    | 101, Heather Close, Lisburn, BT28 1HN               |        51 |
 |            336 |        51 |       35 |           12 | 2025-07-13       |         51 | Aaron             | Turner          | 1954-10-04    | 101, Heather Close, Lisburn, BT28 1HN               |        51 |
