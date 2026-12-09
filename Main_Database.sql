@@ -294,7 +294,7 @@ CREATE TABLE disease_medications (
     medication_id INT NOT NULL,
     PRIMARY KEY (disease_id, medication_id),
     FOREIGN KEY (disease_id)    REFERENCES diseases (disease_id),
-    FOREIGN KEY (medication_id) REFERENCES Medications (MedicationID)
+    FOREIGN KEY (medication_id) REFERENCES Medications (medication_id)
 );
 
 -- medication IDs are the ones in medications.sql
