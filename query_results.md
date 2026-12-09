@@ -61,13 +61,13 @@ WHERE hospital_name = 'Ashford Children Hospital';
 ```sql
 SELECT *
 FROM Prescriptions
-WHERE PatientID = 493
+WHERE patient_id = 493
 ORDER BY PrescriptionDate DESC;
 ```
 
 ```
 +----------------+-----------+----------+--------------+------------------+
-| PrescriptionID | PatientID | DoctorID | MedicationID | PrescriptionDate |
+| prescription_id | patient_id | doctor_id | medication_id | prescription_date |
 +----------------+-----------+----------+--------------+------------------+
 |              1 |       493 |       91 |           17 | 2026-08-05       |
 |             28 |       493 |       40 |           19 | 2026-08-02       |
@@ -82,12 +82,12 @@ ORDER BY PrescriptionDate DESC;
 ```sql
 SELECT *
 FROM Prescriptions
-WHERE DoctorID = 91;
+WHERE doctor_id = 91;
 ```
 
 ```
 +----------------+-----------+----------+--------------+------------------+
-| PrescriptionID | PatientID | DoctorID | MedicationID | PrescriptionDate |
+| prescription_id | patient_id | doctor_id | medication_id | prescription_date |
 +----------------+-----------+----------+--------------+------------------+
 |              1 |       493 |       91 |           17 | 2026-08-05       |
 |            209 |        79 |       91 |            9 | 2026-09-06       |
@@ -106,13 +106,13 @@ WHERE DoctorID = 91;
 SELECT *
 FROM Prescriptions
 JOIN patients
-  ON Prescriptions.PatientID = patients.patient_id
+  ON Prescriptions.patient_id = patients.patient_id
 ORDER BY patients.patient_firstname, patients.patient_surname;
 ```
 
 ```
 +----------------+-----------+----------+--------------+------------------+------------+-------------------+-----------------+---------------+-----------------------------------------------------+-----------+
-| PrescriptionID | PatientID | DoctorID | MedicationID | PrescriptionDate | patient_id | patient_firstname | patient_surname | date_of_birth | patient_address                                     | doctor_id |
+| prescription_id | patient_id | doctor_id | medictaion_id | prescription_date | patient_id | patient_firstname | patient_surname | date_of_birth | patient_address                                     | doctor_id |
 +----------------+-----------+----------+--------------+------------------+------------+-------------------+-----------------+---------------+-----------------------------------------------------+-----------+
 |            474 |        51 |       94 |            1 | 2025-12-26       |         51 | Aaron             | Turner          | 1954-10-04    | 101, Heather Close, Lisburn, BT28 1HN               |        51 |
 |            336 |        51 |       35 |           12 | 2025-07-13       |         51 | Aaron             | Turner          | 1954-10-04    | 101, Heather Close, Lisburn, BT28 1HN               |        51 |
