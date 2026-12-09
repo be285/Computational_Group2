@@ -62,7 +62,7 @@ WHERE hospital_name = 'Ashford Children Hospital';
 SELECT *
 FROM Prescriptions
 WHERE patient_id = 493
-ORDER BY PrescriptionDate DESC;
+ORDER BY prescription_date DESC;
 ```
 
 ```
