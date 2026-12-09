@@ -209,7 +209,7 @@ BEGIN
            d.hospital_name                                     AS hospital
     FROM Prescriptions pr
     JOIN Medications m ON m.medication_id = pr.medication_id
-    JOIN doctors d     ON d.doctor_id = pr.DoctorID
+    JOIN doctors d     ON d.doctor_id = pr.doctor_id
     JOIN patients p    ON p.patient_id = pr.patient_id
     WHERE d.hospital_name = p_hospital
     ORDER BY m.MedicationName, patient;
@@ -245,11 +245,11 @@ BEGIN
     SELECT d.doctor_id, d.doctor_firstname, d.doctor_surname, d.hospital_name,
            COUNT(*) AS number_of_prescriptions
     FROM Prescriptions pr
-    JOIN doctors d ON d.doctor_id = pr.DoctorID
+    JOIN doctors d ON d.doctor_id = pr.doctor_id
     GROUP BY d.doctor_id, d.doctor_firstname, d.doctor_surname, d.hospital_name
     HAVING COUNT(*) = (
         SELECT MAX(n)
-        FROM (SELECT COUNT(*) AS n FROM Prescriptions GROUP BY DoctorID) AS counts
+        FROM (SELECT COUNT(*) AS n FROM Prescriptions GROUP BY doctor_id) AS counts
     )
     ORDER BY d.doctor_id;
 END //
