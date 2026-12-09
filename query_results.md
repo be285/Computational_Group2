@@ -800,9 +800,9 @@ Procedure `patients_who_may_have_disease` (inputs: `IN p_disease VARCHAR(150)`):
 SELECT p.patient_id, p.patient_firstname, p.patient_surname,
        GROUP_CONCAT(DISTINCT m.MedicationName ORDER BY m.MedicationName SEPARATOR ', ') AS medications
 FROM patients p
-JOIN Prescriptions pr        ON pr.PatientID = p.patient_id
-JOIN Medications m           ON m.MedicationID = pr.MedicationID
-JOIN disease_medications dm  ON dm.medication_id = pr.MedicationID
+JOIN Prescriptions pr        ON pr.patient_id = p.patient_id
+JOIN Medications m           ON m.medication_id = pr.medication_id
+JOIN disease_medications dm  ON dm.medication_id = pr.medication_id
 JOIN diseases dis            ON dis.disease_id = dm.disease_id
 WHERE dis.disease_name = p_disease
 GROUP BY p.patient_id, p.patient_firstname, p.patient_surname
