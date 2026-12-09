@@ -208,7 +208,7 @@ BEGIN
            CONCAT(p.patient_firstname, ' ', p.patient_surname) AS patient,
            d.hospital_name                                     AS hospital
     FROM Prescriptions pr
-    JOIN Medications m ON m.MedicationID = pr.MedicationID
+    JOIN Medications m ON m.medication_id = pr.medication_id
     JOIN doctors d     ON d.doctor_id = pr.DoctorID
     JOIN patients p    ON p.patient_id = pr.patient_id
     WHERE d.hospital_name = p_hospital
