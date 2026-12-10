@@ -125,7 +125,7 @@ DROP PROCEDURE IF EXISTS patients_who_may_have_disease //
 CREATE PROCEDURE patients_who_may_have_disease(IN p_disease VARCHAR(150))
 BEGIN
     SELECT p.patient_id, p.patient_firstname, p.patient_surname,
-           GROUP_CONCAT(DISTINCT m.MedicationName ORDER BY m.MedicationName SEPARATOR ', ') AS medications
+           GROUP_CONCAT(DISTINCT m.medication_name ORDER BY m.medication_name SEPARATOR ', ') AS medications
     FROM patients p
     JOIN Prescriptions pr        ON pr.patient_id = p.patient_id
     JOIN Medications m           ON m.medication_id = pr.medication_id
