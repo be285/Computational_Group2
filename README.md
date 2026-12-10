@@ -45,8 +45,6 @@ Emergency Service facilities.
  
 
 - `query.sql` - the 4 Part A queries and the 15 Part B queries
-- `query_results.md` - **the results of every query** (Part A and Part B), with the SQL and the full output table for each one
-- `show_results.sql` - the script used to run all the queries and save the results
 
 
 ### Part A queries
