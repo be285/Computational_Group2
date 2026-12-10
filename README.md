@@ -2,7 +2,7 @@
 Group Coding Assignment, Computational Skills for Health and Life Sciences, HPDM172, The University of Exeter
 
 Project Commenced: 16.11.2026
-Last Updated: 9.12.2026
+Last Updated: 10.12.2026
 Group 2
 
 Main_Database.sql is a database containing tables 'Hospitals.sql', 'doctors.sql', 'patients.sql', 'Medications', 'Prescriptions.sql', 'Diseases.sql', 'Appointments.sql' and 'Lab_Results.sql'.
