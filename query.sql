@@ -23,20 +23,20 @@ WHERE hospital_name = 'Ashford Children Hospital';
 
 -- all prescriptions for a particular patient, by prescription date
 SELECT *
-FROM Prescriptions
+FROM prescriptions
 WHERE patient_id = 493
 ORDER BY prescription_date DESC;
 
 -- all prescriptions that a particular doctor has prescribed
 SELECT *
-FROM Prescriptions
+FROM prescriptions
 WHERE doctor_id = 91;
 
 -- all prescriptions, ordered by patient name
 SELECT *
-FROM Prescriptions
+FROM prescriptions
 JOIN patients
-  ON Prescriptions.patient_id = patients.patient_id
+  ON prescriptions.patient_id = patients.patient_id
 ORDER BY patients.patient_firstname, patients.patient_surname;
 
 
@@ -107,12 +107,12 @@ DROP PROCEDURE IF EXISTS doctors_at_teaching_hospitals_2015_2024 //
 CREATE PROCEDURE doctors_at_teaching_hospitals_2015_2024()
 BEGIN
     SELECT d.doctor_id, d.doctor_firstname, d.doctor_surname,
-           h.Name AS hospital, h.AccreditationYear
+           h.hospital_name AS hospital, h.hospital_accreditation_year
     FROM doctors d
-    JOIN Hospitals h ON d.hospital_name = h.Name
-    WHERE h.Type = 'Teaching'
-      AND h.AccreditationYear BETWEEN 2015 AND 2024
-    ORDER BY h.Name, d.doctor_surname;
+    JOIN hospitals h ON d.hospital_name = h.hospital_name
+    WHERE h.hospital_type = 'Teaching'
+      AND h.hospital_accreditation_year BETWEEN 2015 AND 2024
+    ORDER BY h.hospital_name, d.doctor_surname;
 END //
 
 
@@ -127,8 +127,8 @@ BEGIN
     SELECT p.patient_id, p.patient_firstname, p.patient_surname,
            GROUP_CONCAT(DISTINCT m.medication_name ORDER BY m.medication_name SEPARATOR ', ') AS medications
     FROM patients p
-    JOIN Prescriptions pr        ON pr.patient_id = p.patient_id
-    JOIN Medications m           ON m.medication_id = pr.medication_id
+    JOIN prescriptions pr        ON pr.patient_id = p.patient_id
+    JOIN medications m           ON m.medication_id = pr.medication_id
     JOIN disease_medications dm  ON dm.medication_id = pr.medication_id
     JOIN diseases dis            ON dis.disease_id = dm.disease_id
     WHERE dis.disease_name = p_disease
@@ -157,14 +157,13 @@ END //
 DROP PROCEDURE IF EXISTS lab_results_patients_over_60 //
 CREATE PROCEDURE lab_results_patients_over_60()
 BEGIN
-    SELECT p.patient_id, p.patient_firstname, p.patient_surname,
-           TIMESTAMPDIFF(YEAR, p.date_of_birth, CURDATE()) AS age,
-           t.test_name, lr.test_date, lr.result_value, t.unit, lr.result_flag
-    FROM lab_results lr
-    JOIN patients p       ON p.patient_id = lr.patient_id
-    JOIN lab_test_types t ON t.test_type_id = lr.test_type_id
-    WHERE TIMESTAMPDIFF(YEAR, p.date_of_birth, CURDATE()) > 60
-    ORDER BY age DESC, p.patient_id, lr.test_date;
+	SELECT p.patient_id, p.patient_firstname, p.patient_surname,
+       TIMESTAMPDIFF(YEAR, p.date_of_birth, CURDATE()) AS age,
+       lr.lab_test, lr.results
+	FROM lab_results lr
+	JOIN patients p ON p.patient_id = lr.patient_id
+	WHERE TIMESTAMPDIFF(YEAR, p.date_of_birth, CURDATE()) > 60
+	ORDER BY age DESC, p.patient_id;
 END //
 
 
@@ -203,16 +202,16 @@ END //
 DROP PROCEDURE IF EXISTS prescriptions_from_hospital_by_medication //
 CREATE PROCEDURE prescriptions_from_hospital_by_medication(IN p_hospital VARCHAR(150))
 BEGIN
-    SELECT m.MedicationName                                    AS medication,
+    SELECT m.medication_name                                    AS medication,
            CONCAT(d.doctor_firstname, ' ', d.doctor_surname)   AS doctor,
            CONCAT(p.patient_firstname, ' ', p.patient_surname) AS patient,
            d.hospital_name                                     AS hospital
-    FROM Prescriptions pr
-    JOIN Medications m ON m.medication_id = pr.medication_id
+    FROM prescriptions pr
+    JOIN medications m ON m.medication_id = pr.medication_id
     JOIN doctors d     ON d.doctor_id = pr.doctor_id
     JOIN patients p    ON p.patient_id = pr.patient_id
     WHERE d.hospital_name = p_hospital
-    ORDER BY m.MedicationName, patient;
+    ORDER BY m.medication_name, patient;
 END //
 
 
@@ -222,17 +221,16 @@ END //
 DROP PROCEDURE IF EXISTS lab_results_hospitals_accredited_2013_2020 //
 CREATE PROCEDURE lab_results_hospitals_accredited_2013_2020()
 BEGIN
-    SELECT h.Name AS hospital, h.AccreditationYear,
-           lr.lab_result_id,
-           CONCAT(p.patient_firstname, ' ', p.patient_surname) AS patient,
-           t.test_name, lr.test_date, lr.result_value, t.unit, lr.result_flag
-    FROM lab_results lr
-    JOIN doctors d        ON d.doctor_id = lr.doctor_id
-    JOIN Hospitals h      ON h.Name = d.hospital_name
-    JOIN patients p       ON p.patient_id = lr.patient_id
-    JOIN lab_test_types t ON t.test_type_id = lr.test_type_id
-    WHERE h.AccreditationYear BETWEEN 2013 AND 2020
-    ORDER BY h.Name, lr.test_date;
+    SELECT h.hospital_name AS hospital, h.hospital_accreditation_year,
+        lr.lab_result_id,
+        CONCAT(p.patient_firstname, ' ', p.patient_surname) AS patient,
+        lr.lab_test, lr.results
+	FROM lab_results lr
+	JOIN doctors d   ON d.doctor_id = lr.doctor_id
+	JOIN hospitals h ON h.hospital_name = d.hospital_name
+	JOIN patients p  ON p.patient_id = lr.patient_id
+	WHERE h.hospital_accreditation_year BETWEEN 2013 AND 2020
+	ORDER BY h.hospital_name, lr.lab_test, lr.results;
 END //
 
 
@@ -244,12 +242,12 @@ CREATE PROCEDURE doctor_with_most_prescriptions()
 BEGIN
     SELECT d.doctor_id, d.doctor_firstname, d.doctor_surname, d.hospital_name,
            COUNT(*) AS number_of_prescriptions
-    FROM Prescriptions pr
+    FROM prescriptions pr
     JOIN doctors d ON d.doctor_id = pr.doctor_id
     GROUP BY d.doctor_id, d.doctor_firstname, d.doctor_surname, d.hospital_name
     HAVING COUNT(*) = (
         SELECT MAX(n)
-        FROM (SELECT COUNT(*) AS n FROM Prescriptions GROUP BY doctor_id) AS counts
+        FROM (SELECT COUNT(*) AS n FROM prescriptions GROUP BY doctor_id) AS counts
     )
     ORDER BY d.doctor_id;
 END //
@@ -262,10 +260,10 @@ DROP PROCEDURE IF EXISTS doctors_at_biggest_hospital //
 CREATE PROCEDURE doctors_at_biggest_hospital()
 BEGIN
     SELECT d.doctor_id, d.doctor_firstname, d.doctor_surname,
-           h.Name AS hospital, h.Size AS beds
+           h.hospital_name AS hospital, h.hospital_size AS beds
     FROM doctors d
-    JOIN Hospitals h ON h.Name = d.hospital_name
-    WHERE h.Size = (SELECT MAX(Size) FROM Hospitals)
+    JOIN hospitals h ON h.hospital_name = d.hospital_name
+    WHERE h.hospital_size= (SELECT MAX(hospital_size) FROM hospitals)
     ORDER BY d.doctor_surname;
 END //
 
@@ -276,11 +274,11 @@ END //
 DROP PROCEDURE IF EXISTS hospitals_accredited_before_2015_with_emergency //
 CREATE PROCEDURE hospitals_accredited_before_2015_with_emergency()
 BEGIN
-    SELECT Name, Type, AccreditationYear
-    FROM Hospitals
-    WHERE AccreditationYear < 2015
-      AND EmergencyService = TRUE
-    ORDER BY Name;
+    SELECT hospital_name, hospital_type, hospital_accreditation_year
+    FROM hospitals
+    WHERE hospital_accreditation_year < 2015
+      AND hospital_emergency_service = TRUE
+    ORDER BY hospital_name;
 END //
 
 
@@ -290,12 +288,12 @@ DROP PROCEDURE IF EXISTS patients_at_hospitals_under_400_beds //
 CREATE PROCEDURE patients_at_hospitals_under_400_beds()
 BEGIN
     SELECT p.patient_id, p.patient_firstname, p.patient_surname,
-           d.hospital_name, h.Size AS beds
+           d.hospital_name, h.hospital_size AS beds
     FROM patients p
     JOIN doctors d   ON d.doctor_id = p.doctor_id
-    JOIN Hospitals h ON h.Name = d.hospital_name
-    WHERE h.Size < 400
-    ORDER BY h.Size, d.hospital_name, p.patient_surname;
+    JOIN hospitals h ON h.hospital_name = d.hospital_name
+    WHERE h.hospital_size < 400
+    ORDER BY h.hospital_size, d.hospital_name, p.patient_surname;
 END //
 
 DELIMITER ;
